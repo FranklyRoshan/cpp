@@ -1,0 +1,63 @@
+In C++, argc and argv are parameters to the main function used to handle command-line arguments.
+
+🧠 Function Signature:
+int main(int argc, char* argv[])
+
+
+Or sometimes:
+
+int main(int argc, char** argv)
+
+
+Both are valid and mean the same.
+
+📌 What They Mean:
+
+argc (argument count):
+An int that holds the number of command-line arguments passed to the program.
+This includes the program name itself.
+
+argv (argument vector):
+An array of C-style strings (char*[]) that holds each argument as a string.
+
+✅ Example:
+
+If you run your program like this:
+
+./myProgram hello world
+
+
+Then:
+
+argc == 3
+
+argv[0] == "./myProgram"
+
+argv[1] == "hello"
+
+argv[2] == "world"
+
+🧪 Sample Code:
+#include <iostream>
+using namespace std;
+
+int main(int argc, char* argv[]) {
+    cout << "Number of arguments: " << argc << endl;
+
+    for (int i = 0; i < argc; ++i) {
+        cout << "Argument " << i << ": " << argv[i] << endl;
+    }
+
+    return 0;
+}
+
+🔁 Output if run with:
+./app foo bar
+
+Number of arguments: 3
+Argument 0: ./app
+Argument 1: foo
+Argument 2: bar
+
+
+Let me know if you want an example that converts argv strings to numbers (e.g., using stoi).
